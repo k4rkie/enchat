@@ -21,7 +21,7 @@ export function initSocket(httpServer: any) {
       !ROOM_ID_PATTERN.test(roomId) ||
       typeof token !== "string"
     ) {
-      return next(new Error("unauthorized"));
+      return next(new Error("Unauthorized request"));
     }
 
     let claims;
@@ -29,11 +29,11 @@ export function initSocket(httpServer: any) {
     try {
       claims = await verifyRoomAccessToken(token);
     } catch {
-      return next(new Error("unauthorized"));
+      return next(new Error("Unauthorized request"));
     }
 
     if (!claims || claims.roomId !== roomId) {
-      return next(new Error("unauthorized"));
+      return next(new Error("Unauthorized request"));
     }
 
     socket.data.userId = claims.userId;

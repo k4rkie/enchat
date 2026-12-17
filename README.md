@@ -36,7 +36,7 @@ There are no accounts, profiles or message history. Just a room id, a username, 
 2. Public keys are exchanged through the server and broadcast to the room.
 3. When two participants are present, each client derives a shared **AES-GCM-256** key from their private key + the peer's public key.
 4. Messages are encrypted **before** leaving the browser. The server receives only ciphertext + IV and relays it — it can never decrypt.
-5. When the room expires or is terminated, the keypair is purged from IndexedDB. The conversation is now mathematically unrecoverable.
+5. When the room expires or is terminated, the keypair is purged from IndexedDB. The conversation is now unrecoverable.
 
 ```
    Alice                          Server                      Bob
@@ -64,7 +64,7 @@ You can use any one of the following methods to run and test Enchat:
 
 **Option 1**:
 
-**Visit the site:** [Enchat](enchat.k4rkie.me)
+**Visit the site:** [Enchat](https://enchat-43zj.onrender.com)
 
 **Option 2**:
 

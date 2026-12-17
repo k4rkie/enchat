@@ -15,7 +15,7 @@ export default function rateLimiter(attempt: AttemptsT) {
     if (clientIp && clientIp.startsWith("::ffff:")) {
       clientIp = clientIp.replace("::ffff:", "");
     }
-    console.log("Req by:", clientIp);
+    console.log("Request from:", clientIp);
 
     const storeKey = `${clientIp}-${userId}`;
 
